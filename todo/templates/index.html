@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📝 IronLady To-Do Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; text-align: center; }
+        .container { width: 400px; margin: auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #e91e63; }
+        input, button { padding: 10px; margin: 5px; border-radius: 6px; border: 1px solid #ccc; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 10px 0; background: #fafafa; padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .edit-form { display: inline; }
+        .delete-btn { color: white; background: #f44336; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+        .edit-btn { color: white; background: #2196F3; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 IronLady To-Do Manager</h1>
+
+        <form action="/add" method="POST">
+            <input type="text" name="task" placeholder="Enter new task">
+            <button type="submit">➕ Add Task</button>
+        </form>
+
+        <form action="/ai_generate" method="POST">
+            <input type="text" name="prompt" placeholder="Let AI plan your day...">
+            <button type="submit">✨ AI Generate</button>
+        </form>
+
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <form action="/edit/{{ loop.index0 }}" method="POST" class="edit-form">
+                    <input type="text" name="updated_task" value="{{ task }}">
+                    <button type="submit" class="edit-btn">✏️ Edit</button>
+                </form>
+                <a href="/delete/{{ loop.index0 }}"><button class="delete-btn">🗑️ Delete</button></a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
